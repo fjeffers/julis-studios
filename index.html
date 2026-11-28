@@ -3984,6 +3984,14 @@
                 });
                 if (error) throw error;
                 if (data == null) throw new Error('Review was not saved.');
+                if (data?.id && data?.token) {
+                    fetch('/api/review-email', {
+                        method: 'POST',
+                        keepalive: true,
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id: data.id, token: data.token })
+                    }).catch(() => {});
+                }
                 status.textContent = 'Thanks! Juli will review it before it appears 💖';
                 form.reset();
             } catch (error) {
@@ -4679,11 +4687,13 @@
                 };
 
                 let placeError = null;
+                let placeData = null;
                 try {
-                    const { error } = await db.rpc('julis_place_order', {
+                    const { data, error } = await db.rpc('julis_place_order', {
                         p_order: order,
                         p_items: soldItems
                     });
+                    placeData = data;
                     placeError = error;
                 } catch (error) {
                     placeError = error;
@@ -4710,6 +4720,15 @@
                 } else if (placeError) {
                     emailOrder(placeError);
                     return;
+                }
+
+                if (!placeError && placeData?.id && placeData?.token) {
+                    fetch('/api/order-email', {
+                        method: 'POST',
+                        keepalive: true,
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id: placeData.id, token: placeData.token })
+                    }).catch(() => {});
                 }
 
                 const refreshedProducts = await loadProductsFromDB();

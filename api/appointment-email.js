@@ -1,11 +1,5 @@
-const nodemailer = require('nodemailer');
-
 const SUPABASE_URL = 'https://izrjdhuosxtqteftzkhd.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml6cmpkaHVvc3h0cXRlZnR6a2hkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2MjQ3NDUsImV4cCI6MjA5MjIwMDc0NX0.89tLGBgY-Wwy8S-zN1LrZHhfp-AZGLgdOct-L8q7e8M';
-
-function cleanHeader(value) {
-    return String(value ?? '').replace(/[\r\n]+/g, ' ').trim();
-}
+const { FROM, cleanHeader, sendResendEmail } = require('./_email');
 
 function centralAppointmentTime(value) {
     const date = new Date(value);
@@ -50,16 +44,17 @@ module.exports = async function appointmentEmail(req, res) {
         return res.status(400).json({ error: 'invalid_request' });
     }
 
-    const gmailUser = cleanHeader(process.env.GMAIL_USER);
-    const gmailPassword = String(process.env.GMAIL_APP_PASSWORD || '').replace(/\s/g, '');
-    if (!gmailUser || !gmailPassword) {
+    const resendApiKey = String(process.env.RESEND_API_KEY || '').trim();
+    const juliEmail = cleanHeader(process.env.JULI_NOTIFY_EMAIL);
+    const supabaseKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+    if (!resendApiKey || !juliEmail || !supabaseKey) {
         return res.status(502).json({ error: 'email_unavailable' });
     }
 
     try {
         const headers = {
-            apikey: SUPABASE_KEY,
-            Authorization: `Bearer ${SUPABASE_KEY}`,
+            apikey: supabaseKey,
+            Authorization: `Bearer ${supabaseKey}`,
             'Content-Type': 'application/json'
         };
         if (req.headers?.['x-forwarded-for']) {
@@ -82,26 +77,20 @@ module.exports = async function appointmentEmail(req, res) {
         const customerEmail = cleanHeader(appointment.email);
         const centralTime = centralAppointmentTime(appointment.start_at);
         const subjectTime = centralAppointmentSubjectTime(appointment.start_at);
-        const sender = `Juli's Studios <${gmailUser}>`;
-        const transport = nodemailer.createTransport({
-            host: 'smtp.gmail.com',
-            port: 465,
-            secure: true,
-            auth: { user: gmailUser, pass: gmailPassword }
-        });
-        await transport.sendMail({
-            from: sender,
-            to: customerEmail,
+        await sendResendEmail({
+            from: FROM,
+            to: [customerEmail],
+            reply_to: juliEmail,
             subject: "Your appointment with Juli's Studios is confirmed",
             text: `Hi ${name},\n\nYour appointment is confirmed for ${centralTime} Central Time.\nDuration: 1 hour.\n\nNeed to change it? Reply to this email.\n\nJuli's Studios`
-        });
-        await transport.sendMail({
-            from: sender,
-            to: gmailUser,
-            replyTo: customerEmail,
+        }, resendApiKey);
+        await sendResendEmail({
+            from: FROM,
+            to: [juliEmail],
+            reply_to: customerEmail,
             subject: `New appointment: ${name} — ${subjectTime}`,
             text: `New appointment\n\nName: ${name}\nPhone: ${phone}\nEmail: ${customerEmail}\nTime: ${centralTime} Central Time\nDuration: 1 hour`
-        });
+        }, resendApiKey);
         return res.status(200).json({ sent: true });
     } catch {
         return res.status(502).json({ error: 'email_unavailable' });

@@ -5,13 +5,20 @@
 -- p_items: [{"id": 3, "quantity": 2}, ...]
 drop function if exists public.julis_decrement_stock(jsonb);
 
-create or replace function public.julis_place_order(p_order jsonb, p_items jsonb)
-returns void
+alter table public.julis_orders add column if not exists email_token text;
+alter table public.julis_orders add column if not exists item_ids bigint[];
+alter table public.julis_orders add column if not exists shipping_service text;
+
+drop function if exists public.julis_place_order(jsonb, jsonb);
+create function public.julis_place_order(p_order jsonb, p_items jsonb)
+returns jsonb
 language plpgsql security definer set search_path = public
 as $$
 declare
   item jsonb;
   qty  int;
+  new_id bigint;
+  tok text := encode(extensions.gen_random_bytes(18), 'hex');
 begin
   if p_order is null or jsonb_typeof(p_order) <> 'object' then
     raise exception 'order must be a JSON object';
@@ -21,12 +28,16 @@ begin
   end if;
 
   insert into public.julis_orders
-    (customer_name, phone, address, payment_method, items, subtotal, shipping, handling, total)
+    (customer_name, phone, address, payment_method, items, subtotal, shipping, handling, total,
+     shipping_service, email_token, item_ids)
   select r.customer_name, r.phone, r.address, r.payment_method, r.items,
-         r.subtotal, r.shipping, r.handling, r.total
+         r.subtotal, r.shipping, r.handling, r.total, left(coalesce(r.shipping_service, ''), 80),
+         tok,
+         array(select distinct (value->>'id')::bigint from jsonb_array_elements(p_items))
     from jsonb_to_record(p_order) as r(
       customer_name text, phone text, address text, payment_method text, items jsonb,
-      subtotal numeric, shipping numeric, handling numeric, total numeric);
+      subtotal numeric, shipping numeric, handling numeric, total numeric, shipping_service text)
+  returning id into new_id;
 
   -- Lock products in id order so overlapping checkouts can't deadlock.
   for item in select value from jsonb_array_elements(p_items) order by (value->>'id')::bigint loop
@@ -50,8 +61,7 @@ begin
       raise exception 'out of stock' using errcode = 'P0001';
     end if;
   end loop;
+
+  return jsonb_build_object('id', new_id, 'token', tok);
 end;
 $$;
-
-revoke all on function public.julis_place_order(jsonb, jsonb) from public;
-grant execute on function public.julis_place_order(jsonb, jsonb) to anon, authenticated;
