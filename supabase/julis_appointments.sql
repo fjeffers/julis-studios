@@ -1,6 +1,7 @@
 -- Juli's Studios: 1-hour appointment booking. Availability lives in
 -- julis_settings.data.schedule = {"weekly": {"5": [["10:30","15:00"]], ...},
--- "blackouts": ["YYYY-MM-DD", ...], "slotMinutes": 60} (weekday 0 = Sunday,
+-- "blackouts": ["YYYY-MM-DD", ...], "overrides": {"YYYY-MM-DD": [["HH:MM","HH:MM"]]},
+-- "slotMinutes": 60} (weekday 0 = Sunday; blackout beats override beats weekly;
 -- times in America/Chicago). Customer details are never publicly readable.
 -- Safe to re-run.
 
@@ -94,7 +95,9 @@ begin
   if coalesce(sched->'blackouts', '[]'::jsonb) ? to_char(local_ts::date, 'YYYY-MM-DD') then
     raise exception 'Juli is not taking appointments that day.' using errcode = 'P0001';
   end if;
-  windows := case when sched ? 'weekly'
+  windows := case when coalesce(sched->'overrides', '{}'::jsonb) ? to_char(local_ts::date, 'YYYY-MM-DD')
+                  then coalesce(sched->'overrides'->to_char(local_ts::date, 'YYYY-MM-DD'), '[]'::jsonb)
+                  when sched ? 'weekly'
                   then coalesce(sched->'weekly'->(extract(dow from local_ts)::int::text), '[]'::jsonb)
                   when extract(dow from local_ts)::int in (5, 6) then '[["10:30","15:00"]]'::jsonb
                   else '[]'::jsonb end;
