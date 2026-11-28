@@ -95,5 +95,6 @@ $$;
 
 revoke all on function public.julis_place_order(jsonb, jsonb) from public;
 revoke all on function public.julis_order_for_email(bigint, text) from public;
+revoke all on function public.julis_order_for_email(bigint, text) from anon, authenticated;
 grant execute on function public.julis_place_order(jsonb, jsonb) to anon, authenticated;
-grant execute on function public.julis_order_for_email(bigint, text) to anon, authenticated;
+grant execute on function public.julis_order_for_email(bigint, text) to service_role;

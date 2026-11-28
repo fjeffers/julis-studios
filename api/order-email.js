@@ -1,5 +1,4 @@
 const SUPABASE_URL = 'https://izrjdhuosxtqteftzkhd.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml6cmpkaHVvc3h0cXRlZnR6a2hkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2MjQ3NDUsImV4cCI6MjA5MjIwMDc0NX0.89tLGBgY-Wwy8S-zN1LrZHhfp-AZGLgdOct-L8q7e8M';
 const { FROM, cleanHeader, sendResendEmail } = require('./_email');
 
 function centralOrderTime(value) {
@@ -36,14 +35,15 @@ module.exports = async function orderEmail(req, res) {
 
     const resendApiKey = String(process.env.RESEND_API_KEY || '').trim();
     const juliEmail = cleanHeader(process.env.JULI_NOTIFY_EMAIL);
-    if (!resendApiKey || !juliEmail) {
+    const supabaseKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+    if (!resendApiKey || !juliEmail || !supabaseKey) {
         return res.status(502).json({ error: 'email_unavailable' });
     }
 
     try {
         const headers = {
-            apikey: SUPABASE_KEY,
-            Authorization: `Bearer ${SUPABASE_KEY}`,
+            apikey: supabaseKey,
+            Authorization: `Bearer ${supabaseKey}`,
             'Content-Type': 'application/json'
         };
         if (req.headers?.['x-forwarded-for']) {

@@ -67,5 +67,6 @@ $$;
 
 revoke all on function public.julis_submit_review(integer, text, integer, text) from public;
 revoke all on function public.julis_review_for_email(bigint, text) from public;
+revoke all on function public.julis_review_for_email(bigint, text) from anon, authenticated;
 grant execute on function public.julis_submit_review(integer, text, integer, text) to anon, authenticated;
-grant execute on function public.julis_review_for_email(bigint, text) to anon, authenticated;
+grant execute on function public.julis_review_for_email(bigint, text) to service_role;

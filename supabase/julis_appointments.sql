@@ -196,10 +196,11 @@ revoke all on function public.julis_schedule()                                  
 revoke all on function public.julis_booked_slots(timestamptz, timestamptz)           from public;
 revoke all on function public.julis_book_appointment(timestamptz, text, text, text)  from public;
 revoke all on function public.julis_appointment_for_email(bigint, text)              from public;
+revoke all on function public.julis_appointment_for_email(bigint, text) from anon, authenticated;
 revoke all on function public.julis_admin_appointments(text)                         from public;
 revoke all on function public.julis_cancel_appointment(text, bigint)                 from public;
 grant execute on function public.julis_booked_slots(timestamptz, timestamptz)          to anon, authenticated;
 grant execute on function public.julis_book_appointment(timestamptz, text, text, text) to anon, authenticated;
-grant execute on function public.julis_appointment_for_email(bigint, text)             to anon, authenticated;
+grant execute on function public.julis_appointment_for_email(bigint, text)             to service_role;
 grant execute on function public.julis_admin_appointments(text)                        to anon, authenticated;
 grant execute on function public.julis_cancel_appointment(text, bigint)                to anon, authenticated;
