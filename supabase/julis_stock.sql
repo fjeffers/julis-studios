@@ -7,6 +7,7 @@ drop function if exists public.julis_decrement_stock(jsonb);
 
 alter table public.julis_orders add column if not exists email_token text;
 alter table public.julis_orders add column if not exists item_ids bigint[];
+alter table public.julis_orders add column if not exists shipping_service text;
 
 drop function if exists public.julis_place_order(jsonb, jsonb);
 create function public.julis_place_order(p_order jsonb, p_items jsonb)
