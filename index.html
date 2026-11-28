@@ -3984,6 +3984,14 @@
                 });
                 if (error) throw error;
                 if (data == null) throw new Error('Review was not saved.');
+                if (data?.id && data?.token) {
+                    fetch('/api/review-email', {
+                        method: 'POST',
+                        keepalive: true,
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id: data.id, token: data.token })
+                    }).catch(() => {});
+                }
                 status.textContent = 'Thanks! Juli will review it before it appears 💖';
                 form.reset();
             } catch (error) {
