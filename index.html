@@ -1501,6 +1501,11 @@
             margin: 1rem 0;
         }
 
+        .appointment-slot-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+        }
+
         .appointment-date-button,
         .appointment-slot-button {
             min-height: 44px;
@@ -1511,6 +1516,15 @@
             color: var(--navy);
             font-weight: 700;
             cursor: pointer;
+        }
+
+        .appointment-date-button {
+            border-radius: 999px;
+        }
+
+        .appointment-slot-button {
+            min-height: 48px;
+            width: 100%;
         }
 
         .appointment-date-button[aria-pressed="true"],
@@ -1593,6 +1607,11 @@
         }
 
         @media (max-width: 480px) {
+            .appointment-slot-options {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.5rem;
+            }
+
             .schedule-weekday {
                 grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
                 gap: 0.35rem;
@@ -1618,6 +1637,18 @@
             margin: 0.75rem 0;
         }
 
+        .special-date-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            align-items: end;
+            gap: 0.55rem;
+            margin: 0.75rem 0;
+        }
+
+        .special-date-controls .form-group {
+            margin: 0;
+        }
+
         .blackout-date-list {
             padding-left: 1.3rem;
         }
@@ -1628,6 +1659,115 @@
 
         .blackout-date-list button {
             margin-left: 0.5rem;
+        }
+
+        .booking-steps {
+            padding: 0.65rem 0.8rem;
+            border-radius: 12px;
+            background: var(--pale-blue);
+            color: var(--navy);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .public-content-section {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 1.25rem;
+            border: 2px solid var(--peach);
+            border-radius: 18px;
+            background: white;
+        }
+
+        .public-content-section h2 {
+            margin: 0 0 0.8rem;
+            color: var(--purple);
+            font-family: 'Comfortaa', sans-serif;
+        }
+
+        .public-info-text {
+            margin: 0;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            white-space: pre-line;
+        }
+
+        .public-links-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .public-shop-link {
+            display: inline-flex;
+            min-height: 48px;
+            align-items: center;
+            padding: 0.65rem 1rem;
+            border: 2px solid var(--primary-blue);
+            border-radius: 12px;
+            background: var(--pale-blue);
+            color: var(--navy);
+            font-weight: 700;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .public-reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .public-customer-review {
+            min-width: 0;
+            padding: 0.9rem;
+            border: 1px solid #eadff7;
+            border-radius: 12px;
+            background: #fffaf5;
+            overflow-wrap: anywhere;
+        }
+
+        .public-customer-review p {
+            margin: 0.45rem 0;
+            line-height: 1.55;
+            white-space: pre-line;
+        }
+
+        .public-review-product {
+            color: var(--purple);
+            font-weight: 700;
+        }
+
+        .public-review-stars {
+            color: #a16207;
+        }
+
+        .shop-link-row {
+            display: grid;
+            grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr) auto;
+            align-items: end;
+            gap: 0.65rem;
+            margin: 0.7rem 0;
+        }
+
+        .shop-link-row .form-group {
+            margin: 0;
+        }
+
+        .shop-link-row input {
+            width: 100%;
+            min-width: 0;
+        }
+
+        @media (max-width: 480px) {
+            .public-content-section {
+                margin: 1.25rem 0.75rem;
+                padding: 0.9rem;
+            }
+
+            .shop-link-row {
+                grid-template-columns: minmax(0, 1fr);
+            }
         }
 
         .settings-section {
@@ -1851,6 +1991,7 @@
         <div class="appointment-card">
             <h1 id="appointmentPageHeading">📅 Book an Appointment</h1>
             <p>Choose an available date and one-hour time. All times are shown in Central Time.</p>
+            <p class="booking-steps">1 Pick a day · 2 Pick a time · 3 Your info</p>
             <div id="appointmentDateOptions" class="appointment-date-options" aria-label="Available dates"></div>
             <section id="appointmentSlotsSection" class="hidden" aria-labelledby="appointmentSlotsHeading">
                 <h2 id="appointmentSlotsHeading">Choose a time</h2>
@@ -2070,7 +2211,26 @@
                         <div class="schedule-weekday"><label for="scheduleOpen5">Friday</label><input type="checkbox" id="scheduleOpen5" checked><input type="time" id="scheduleStart5" value="10:30"><input type="time" id="scheduleEnd5" value="15:00"></div>
                         <div class="schedule-weekday"><label for="scheduleOpen6">Saturday</label><input type="checkbox" id="scheduleOpen6" checked><input type="time" id="scheduleStart6" value="10:30"><input type="time" id="scheduleEnd6" value="15:00"></div>
                     </div>
-                    <h4 style="color:var(--purple);margin-top:1.25rem;">Blackout dates</h4>
+                    <h4 style="color:var(--purple);margin-top:1.25rem;">Open a special date</h4>
+                    <div class="special-date-controls">
+                        <div class="form-group">
+                            <label for="specialDateInput">Date to open</label>
+                            <input type="date" id="specialDateInput">
+                        </div>
+                        <div class="form-group">
+                            <label for="specialDateStart">Start</label>
+                            <input type="time" id="specialDateStart" value="10:30">
+                        </div>
+                        <div class="form-group">
+                            <label for="specialDateEnd">End</label>
+                            <input type="time" id="specialDateEnd" value="15:00">
+                        </div>
+                        <button type="button" class="btn btn-secondary" onclick="addSpecialDate()">Open this date</button>
+                    </div>
+                    <p id="specialDateStatus" class="appointment-status" role="status" aria-live="polite"></p>
+                    <ul id="specialDateList" class="blackout-date-list"></ul>
+                    <p id="scheduleClosedWinsNote" class="settings-help hidden" role="status">Closed dates win</p>
+                    <h4 style="color:var(--purple);margin-top:1.25rem;">Close a date</h4>
                     <div class="blackout-date-controls">
                         <label for="blackoutDateInput">Date to close</label>
                         <input type="date" id="blackoutDateInput">
@@ -2110,6 +2270,26 @@
                             <label for="aboutMe" style="color:white;">About me (optional)</label>
                             <textarea id="aboutMe" rows="3" placeholder="A little about you and what you love to make"></textarea>
                         </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h4>ℹ️ Information</h4>
+                        <div class="form-group">
+                            <label for="shopInfoTitle" style="color:white;">Title</label>
+                            <input type="text" id="shopInfoTitle" maxlength="80">
+                        </div>
+                        <div class="form-group">
+                            <label for="shopInfoText" style="color:white;">Text</label>
+                            <textarea id="shopInfoText" rows="5" maxlength="1500"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h4>🔗 Links</h4>
+                        <p class="settings-help">Add up to 12 HTTPS links for your visitors.</p>
+                        <div id="shopLinksEditor"></div>
+                        <button type="button" class="btn btn-secondary" id="addShopLinkButton" onclick="addShopLinkRow()">Add a link</button>
+                        <p id="shopLinksError" class="settings-help" role="status" aria-live="polite"></p>
                     </div>
 
                     <div class="settings-section">
@@ -2310,6 +2490,19 @@
             </section>
         </div>
 
+        <section id="publicInfoSection" class="public-content-section hidden shopfront-route-section" aria-labelledby="publicInfoHeading">
+            <h2 id="publicInfoHeading">About Juli's Studios</h2>
+            <p id="publicInfoText" class="public-info-text"></p>
+        </section>
+        <section id="publicLinksSection" class="public-content-section hidden shopfront-route-section" aria-labelledby="publicLinksHeading">
+            <h2 id="publicLinksHeading">Links</h2>
+            <div id="publicLinksList" class="public-links-list"></div>
+        </section>
+        <section id="customerReviewsSection" class="public-content-section hidden shopfront-route-section" aria-labelledby="customerReviewsHeading">
+            <h2 id="customerReviewsHeading">What customers say</h2>
+            <div id="customerReviewsList" class="public-reviews-grid"></div>
+        </section>
+
         <!-- Products Section -->
         <section id="featuredVideoSection" class="featured-video-section hidden shopfront-route-section" aria-label="Featured shop video">
             <div id="featuredVideoEmbed"></div>
@@ -2457,6 +2650,7 @@
         let appointmentBookingInProgress = false;
         let appointmentDatesLoading = false;
         let scheduleBlackoutDates = [];
+        let scheduleOverrides = {};
         let productsLoaded = false;
 
         let cart = (safeParse('julis_cart_v3') || []).map(item => ({
@@ -2484,6 +2678,7 @@
         const DEFAULT_APPOINTMENT_SCHEDULE = {
             weekly: { 5: [['10:30', '15:00']], 6: [['10:30', '15:00']] },
             blackouts: [],
+            overrides: {},
             slotMinutes: 60
         };
         const APPOINTMENT_WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -2538,7 +2733,46 @@
             const blackouts = Array.isArray(source.blackouts)
                 ? [...new Set(source.blackouts.filter(validAppointmentDate))].sort()
                 : [];
-            return { weekly, blackouts, slotMinutes: 60 };
+            const sourceOverrides = source.overrides && typeof source.overrides === 'object' &&
+                !Array.isArray(source.overrides) ? source.overrides : {};
+            const overrides = {};
+            Object.entries(sourceOverrides).forEach(([date, windows]) => {
+                const window = Array.isArray(windows) ? windows[0] : null;
+                if (!validAppointmentDate(date) || !Array.isArray(window) || window.length < 2) return;
+                const start = String(window[0] || '');
+                const end = String(window[1] || '');
+                const startMinutes = appointmentMinutes(start);
+                const endMinutes = appointmentMinutes(end);
+                if (Number.isFinite(startMinutes) && Number.isFinite(endMinutes) &&
+                    endMinutes > startMinutes && endMinutes - startMinutes >= 60) {
+                    overrides[date] = [[start, end]];
+                }
+            });
+            return { weekly, blackouts, overrides, slotMinutes: 60 };
+        }
+        function normalizeShopInfo(value) {
+            const source = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+            return {
+                title: String(source.title ?? '').slice(0, 80),
+                text: String(source.text ?? '').slice(0, 1500)
+            };
+        }
+        function safeHttpsHref(value) {
+            try {
+                const url = new URL(String(value ?? '').trim());
+                return url.protocol === 'https:' && url.hostname && !url.username && !url.password
+                    ? url.href
+                    : '';
+            } catch {
+                return '';
+            }
+        }
+        function normalizeShopLinks(value) {
+            if (!Array.isArray(value)) return [];
+            return value.slice(0, 12).map(link => ({
+                label: String(link?.label ?? '').trim(),
+                url: safeHttpsHref(link?.url)
+            })).filter(link => link.label && link.label.length <= 40 && link.url);
         }
         const defaultSettings = {
             shipping: 10.00,
@@ -2554,13 +2788,15 @@
             shopName: "Juli's Studios",
             welcomeMessage: DEFAULT_WELCOME_MESSAGE,
             aboutMe: '',
+            info: { title: '', text: '' },
+            links: [],
             featuredVideo: '',
             social: { facebook: '', instagram: '', tiktok: '', youtube: '', pinterest: '', etsy: '' }
         };
         function sharedSettingsFrom(data) {
             if (!data || typeof data !== 'object') return {};
             const shared = {};
-                ['shipping', 'handling', 'shippingTime', 'packages', 'defaultPackage', 'defaultItemWeightOz', 'schedule', 'zelleEmail', 'cashAppTag', 'shopName', 'welcomeMessage', 'aboutMe', 'featuredVideo'].forEach(key => {
+            ['shipping', 'handling', 'shippingTime', 'packages', 'defaultPackage', 'defaultItemWeightOz', 'schedule', 'info', 'links', 'zelleEmail', 'cashAppTag', 'shopName', 'welcomeMessage', 'aboutMe', 'featuredVideo'].forEach(key => {
                 if (Object.prototype.hasOwnProperty.call(data, key)) shared[key] = data[key];
             });
             if (Object.prototype.hasOwnProperty.call(shared, 'packages')) {
@@ -2568,6 +2804,12 @@
             }
             if (Object.prototype.hasOwnProperty.call(shared, 'schedule')) {
                 shared.schedule = normalizeAppointmentSchedule(shared.schedule);
+            }
+            if (Object.prototype.hasOwnProperty.call(shared, 'info')) {
+                shared.info = normalizeShopInfo(shared.info);
+            }
+            if (Object.prototype.hasOwnProperty.call(shared, 'links')) {
+                shared.links = normalizeShopLinks(shared.links);
             }
             if (Object.prototype.hasOwnProperty.call(shared, 'defaultPackage') &&
                 !SHIPPING_PACKAGE_KEYS.includes(shared.defaultPackage)) {
@@ -2605,6 +2847,8 @@
                     defaultSettings.defaultItemWeightOz,
                     1120
                 ),
+                info: normalizeShopInfo(remoteValues.info ?? localValues.info),
+                links: normalizeShopLinks(remoteValues.links ?? localValues.links),
                 shippingTime: String(
                     remoteValues.shippingTime ?? localValues.shippingTime ?? defaultSettings.shippingTime
                 ).trim().slice(0, 40) || defaultSettings.shippingTime,
@@ -2729,6 +2973,8 @@
                     1120
                 ),
                 schedule: normalizeAppointmentSchedule(s.schedule),
+                info: normalizeShopInfo(s.info),
+                links: normalizeShopLinks(s.links),
                 zelleEmail: s.zelleEmail,
                 cashAppTag: s.cashAppTag,
                 shopName: s.shopName,
@@ -2804,6 +3050,68 @@
             return normalized;
         }
 
+        function renderPublicInformation() {
+            const section = document.getElementById('publicInfoSection');
+            const heading = document.getElementById('publicInfoHeading');
+            const text = document.getElementById('publicInfoText');
+            if (!section || !heading || !text) return;
+            const info = normalizeShopInfo(settings.info);
+            heading.textContent = info.title || "About Juli's Studios";
+            text.textContent = info.text;
+            section.classList.toggle('hidden', !info.title && !info.text);
+        }
+
+        function renderPublicLinks() {
+            const section = document.getElementById('publicLinksSection');
+            const list = document.getElementById('publicLinksList');
+            if (!section || !list) return;
+            list.replaceChildren();
+            normalizeShopLinks(settings.links).forEach(link => {
+                const anchor = document.createElement('a');
+                anchor.className = 'public-shop-link';
+                anchor.href = link.url;
+                anchor.target = '_blank';
+                anchor.rel = 'noopener noreferrer';
+                anchor.textContent = link.label;
+                list.append(anchor);
+            });
+            section.classList.toggle('hidden', list.childElementCount === 0);
+        }
+
+        function renderPublicReviews() {
+            const section = document.getElementById('customerReviewsSection');
+            const list = document.getElementById('customerReviewsList');
+            if (!section || !list) return;
+            const recent = [...approvedReviews].sort((a, b) => {
+                const aTime = new Date(a.created_at).getTime();
+                const bTime = new Date(b.created_at).getTime();
+                return (Number.isFinite(bTime) ? bTime : 0) - (Number.isFinite(aTime) ? aTime : 0);
+            }).slice(0, 6);
+            list.replaceChildren();
+            recent.forEach(review => {
+                const article = document.createElement('article');
+                article.className = 'public-customer-review';
+                const header = document.createElement('div');
+                const product = products.find(item => String(item.id) === String(review.product_id));
+                const productName = document.createElement('div');
+                productName.className = 'public-review-product';
+                productName.textContent = String(product?.name || review.product || 'a product');
+                const rating = Math.min(5, Math.max(1, Number(review.rating) || 1));
+                const stars = document.createElement('span');
+                stars.className = 'public-review-stars';
+                stars.setAttribute('aria-label', `${rating} out of 5 stars`);
+                stars.textContent = reviewStars(rating);
+                header.append(productName, stars);
+                const name = document.createElement('strong');
+                name.textContent = String(review.name || '');
+                const message = document.createElement('p');
+                message.textContent = String(review.message || '');
+                article.append(header, name, message);
+                list.append(article);
+            });
+            section.classList.toggle('hidden', recent.length === 0);
+        }
+
         function renderPublicSettings() {
             const shopName = String(settings.shopName || defaultSettings.shopName);
             const shopNameDisplay = document.getElementById('shopNameDisplay');
@@ -2831,27 +3139,31 @@
             const followSection = document.getElementById('followSection');
             const followHeading = document.getElementById('followHeading');
             const links = document.getElementById('socialLinks');
-            if (!followSection || !followHeading || !links) return;
-            followHeading.textContent = `💖 Follow ${shopName}`;
-            links.replaceChildren();
-            SOCIAL_PLATFORMS.forEach(platform => {
-                const normalized = normalizeSocialValue(platform.key, settings.social?.[platform.key]);
-                if (!normalized.url) return;
-                const anchor = document.createElement('a');
-                anchor.className = 'social-link';
-                anchor.href = normalized.url;
-                anchor.target = '_blank';
-                anchor.rel = 'noopener noreferrer';
-                anchor.setAttribute('aria-label', `Follow ${shopName} on ${platform.label}`);
-                const icon = document.createElement('span');
-                icon.className = 'social-icon';
-                icon.textContent = platform.emoji;
-                const label = document.createElement('span');
-                label.textContent = platform.label;
-                anchor.append(icon, label);
-                links.append(anchor);
-            });
-            followSection.classList.toggle('hidden', links.childElementCount === 0);
+            if (followSection && followHeading && links) {
+                followHeading.textContent = `💖 Follow ${shopName}`;
+                links.replaceChildren();
+                SOCIAL_PLATFORMS.forEach(platform => {
+                    const normalized = normalizeSocialValue(platform.key, settings.social?.[platform.key]);
+                    if (!normalized.url) return;
+                    const anchor = document.createElement('a');
+                    anchor.className = 'social-link';
+                    anchor.href = normalized.url;
+                    anchor.target = '_blank';
+                    anchor.rel = 'noopener noreferrer';
+                    anchor.setAttribute('aria-label', `Follow ${shopName} on ${platform.label}`);
+                    const icon = document.createElement('span');
+                    icon.className = 'social-icon';
+                    icon.textContent = platform.emoji;
+                    const label = document.createElement('span');
+                    label.textContent = platform.label;
+                    anchor.append(icon, label);
+                    links.append(anchor);
+                });
+                followSection.classList.toggle('hidden', links.childElementCount === 0);
+            }
+            renderPublicInformation();
+            renderPublicLinks();
+            renderPublicReviews();
         }
 
         function renderShopQrCode() {
@@ -3038,6 +3350,10 @@
             document.getElementById('shopName').value = settings.shopName || defaultSettings.shopName;
             document.getElementById('welcomeMessageSetting').value = settings.welcomeMessage || defaultSettings.welcomeMessage;
             document.getElementById('aboutMe').value = settings.aboutMe || '';
+            const info = normalizeShopInfo(settings.info);
+            document.getElementById('shopInfoTitle').value = info.title;
+            document.getElementById('shopInfoText').value = info.text;
+            renderShopLinksEditor(settings.links);
             document.getElementById('featuredVideoUrl').value = settings.featuredVideo || '';
             updateFeaturedVideoPreview();
             SOCIAL_PLATFORMS.forEach(({ key }) => {
@@ -3048,6 +3364,97 @@
             loadAppointmentScheduleEditor();
             renderPublicSettings();
             updateSettingsUnsyncedNote();
+        }
+
+        function shopLinkEditorRows() {
+            return [...document.querySelectorAll('#shopLinksEditor .shop-link-row')].map(row => ({
+                label: row.querySelector('.shop-link-label').value,
+                url: row.querySelector('.shop-link-url').value
+            }));
+        }
+
+        function renderShopLinksEditor(links) {
+            const editor = document.getElementById('shopLinksEditor');
+            if (!editor) return;
+            const rows = Array.isArray(links) && links.length
+                ? links.slice(0, 12)
+                : [{ label: '', url: '' }];
+            editor.replaceChildren();
+            rows.forEach((link, index) => {
+                const row = document.createElement('div');
+                row.className = 'shop-link-row';
+                const labelGroup = document.createElement('div');
+                labelGroup.className = 'form-group';
+                const labelCaption = document.createElement('label');
+                labelCaption.htmlFor = `shopLinkLabel${index}`;
+                labelCaption.textContent = 'Label';
+                const labelInput = document.createElement('input');
+                labelInput.type = 'text';
+                labelInput.id = `shopLinkLabel${index}`;
+                labelInput.className = 'shop-link-label';
+                labelInput.maxLength = 40;
+                labelInput.value = String(link?.label ?? '');
+                labelGroup.append(labelCaption, labelInput);
+                const urlGroup = document.createElement('div');
+                urlGroup.className = 'form-group';
+                const urlCaption = document.createElement('label');
+                urlCaption.htmlFor = `shopLinkUrl${index}`;
+                urlCaption.textContent = 'HTTPS URL';
+                const urlInput = document.createElement('input');
+                urlInput.type = 'text';
+                urlInput.id = `shopLinkUrl${index}`;
+                urlInput.inputMode = 'url';
+                urlInput.className = 'shop-link-url';
+                urlInput.value = String(link?.url ?? '');
+                urlGroup.append(urlCaption, urlInput);
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'btn-delete';
+                remove.textContent = 'Remove';
+                remove.setAttribute('aria-label', `Remove link ${index + 1}`);
+                remove.addEventListener('click', () => {
+                    const current = shopLinkEditorRows();
+                    current.splice(index, 1);
+                    renderShopLinksEditor(current);
+                });
+                row.append(labelGroup, urlGroup, remove);
+                editor.append(row);
+            });
+            const addButton = document.getElementById('addShopLinkButton');
+            if (addButton) addButton.disabled = rows.length >= 12;
+        }
+
+        function addShopLinkRow() {
+            const rows = shopLinkEditorRows();
+            if (rows.length >= 12) return;
+            rows.push({ label: '', url: '' });
+            renderShopLinksEditor(rows);
+            document.getElementById('shopLinksError').textContent = '';
+        }
+
+        function readShopLinksFromEditor() {
+            const error = document.getElementById('shopLinksError');
+            const links = [];
+            for (const row of document.querySelectorAll('#shopLinksEditor .shop-link-row')) {
+                const labelInput = row.querySelector('.shop-link-label');
+                const urlInput = row.querySelector('.shop-link-url');
+                const label = labelInput.value.trim();
+                const rawUrl = urlInput.value.trim();
+                if (!label && !rawUrl) continue;
+                const url = safeHttpsHref(rawUrl);
+                if (!label || label.length > 40 || !url) {
+                    error.textContent = 'Each link needs a label up to 40 characters and a valid HTTPS URL.';
+                    (url ? labelInput : urlInput).focus();
+                    return null;
+                }
+                links.push({ label, url });
+            }
+            if (links.length > 12) {
+                error.textContent = 'You can add up to 12 links.';
+                return null;
+            }
+            error.textContent = '';
+            return links;
         }
 
         function readShippingPackagesFromForm() {
@@ -3111,6 +3518,12 @@
                 defaultItemWeightInput.focus();
                 return;
             }
+            const info = normalizeShopInfo({
+                title: document.getElementById('shopInfoTitle').value.trim(),
+                text: document.getElementById('shopInfoText').value.trim()
+            });
+            const links = readShopLinksFromEditor();
+            if (!links) return;
             const schedule = readAppointmentScheduleFromEditor();
             if (!schedule) return;
 
@@ -3127,6 +3540,8 @@
             settings.shopName = document.getElementById('shopName').value.trim() || defaultSettings.shopName;
             settings.welcomeMessage = document.getElementById('welcomeMessageSetting').value.trim() || defaultSettings.welcomeMessage;
             settings.aboutMe = document.getElementById('aboutMe').value.trim();
+            settings.info = info;
+            settings.links = links;
             settings.featuredVideo = featuredVideo;
             settings.social = social;
             saveData();
@@ -3136,7 +3551,8 @@
             const base = loadedShared || {};
             const patch = {};
             Object.keys(shared).forEach(key => {
-                const changed = key === 'social' || key === 'packages' || key === 'schedule'
+                const changed = key === 'social' || key === 'packages' || key === 'schedule' ||
+                    key === 'info' || key === 'links'
                     ? JSON.stringify(shared[key]) !== JSON.stringify(base[key])
                     : shared[key] !== base[key];
                 if (changed) patch[key] = shared[key];
@@ -4873,6 +5289,7 @@
                 await loadAdminReviews(true);
                 approvedReviews = await loadApprovedReviewsFromDB();
                 renderProducts();
+                renderPublicReviews();
             } catch {
                 showSuccess("❌ Couldn't update that review right now. Please try again.");
             }
@@ -5249,14 +5666,15 @@
         function appointmentDateLabel(ymd) {
             return new Intl.DateTimeFormat('en-US', {
                 timeZone: 'America/Chicago', weekday: 'short', month: 'short', day: 'numeric'
-            }).format(new Date(`${ymd}T18:00:00Z`));
+            }).format(new Date(`${ymd}T18:00:00Z`)).replace(',', '');
         }
 
         function appointmentSlotsForDate(ymd) {
             const schedule = normalizeAppointmentSchedule(settings.schedule);
             const weekday = new Date(`${ymd}T12:00:00Z`).getUTCDay();
-            const window = schedule.weekly[weekday]?.[0];
-            if (!window || schedule.blackouts.includes(ymd)) return [];
+            if (schedule.blackouts.includes(ymd)) return [];
+            const window = schedule.overrides[ymd]?.[0] || schedule.weekly[weekday]?.[0];
+            if (!window) return [];
             const startMinute = appointmentMinutes(window[0]);
             const endMinute = appointmentMinutes(window[1]);
             const slotLength = schedule.slotMinutes;
@@ -5513,6 +5931,7 @@
         function loadAppointmentScheduleEditor() {
             const schedule = normalizeAppointmentSchedule(settings.schedule);
             scheduleBlackoutDates = schedule.blackouts.slice();
+            scheduleOverrides = { ...schedule.overrides };
             for (let day = 0; day < 7; day++) {
                 const window = schedule.weekly[day]?.[0];
                 document.getElementById(`scheduleOpen${day}`).checked = Boolean(window);
@@ -5540,6 +5959,83 @@
                 item.append(remove);
                 list.append(item);
             });
+            renderSpecialDates();
+        }
+
+        function formatScheduleClock(value) {
+            const [hour, minute] = value.split(':').map(Number);
+            return new Intl.DateTimeFormat('en-US', {
+                timeZone: 'UTC',
+                hour: 'numeric',
+                minute: '2-digit'
+            }).format(new Date(Date.UTC(2000, 0, 1, hour, minute)));
+        }
+
+        function renderSpecialDates() {
+            const list = document.getElementById('specialDateList');
+            const note = document.getElementById('scheduleClosedWinsNote');
+            if (list) {
+                list.replaceChildren();
+                Object.entries(scheduleOverrides).filter(([date, windows]) =>
+                    validAppointmentDate(date) && Array.isArray(windows?.[0])
+                ).sort(([a], [b]) => a.localeCompare(b)).forEach(([date, windows]) => {
+                    const item = document.createElement('li');
+                    item.dataset.date = date;
+                    const day = new Intl.DateTimeFormat('en-US', {
+                        timeZone: 'UTC',
+                        weekday: 'short',
+                        month: 'short',
+                        day: 'numeric'
+                    }).format(new Date(`${date}T12:00:00Z`));
+                    item.append(document.createTextNode(
+                        `${day} · ${formatScheduleClock(windows[0][0])}–${formatScheduleClock(windows[0][1])}`
+                    ));
+                    const remove = document.createElement('button');
+                    remove.type = 'button';
+                    remove.className = 'btn-delete';
+                    remove.textContent = 'Remove';
+                    remove.setAttribute('aria-label', `Remove special date ${date}`);
+                    remove.addEventListener('click', () => {
+                        delete scheduleOverrides[date];
+                        renderSpecialDates();
+                    });
+                    item.append(remove);
+                    list.append(item);
+                });
+            }
+            if (note) {
+                note.classList.toggle(
+                    'hidden',
+                    !scheduleBlackoutDates.some(date =>
+                        Object.prototype.hasOwnProperty.call(scheduleOverrides, date)
+                    )
+                );
+            }
+        }
+
+        function addSpecialDate() {
+            const input = document.getElementById('specialDateInput');
+            const startInput = document.getElementById('specialDateStart');
+            const endInput = document.getElementById('specialDateEnd');
+            const status = document.getElementById('specialDateStatus');
+            const start = startInput.value;
+            const end = endInput.value;
+            if (!validAppointmentDate(input.value)) {
+                status.textContent = 'Choose a valid date.';
+                input.focus();
+                return;
+            }
+            if (!Number.isFinite(appointmentMinutes(start)) ||
+                !Number.isFinite(appointmentMinutes(end)) ||
+                appointmentMinutes(end) - appointmentMinutes(start) < 60) {
+                status.textContent = 'Choose an end time at least 60 minutes after the start.';
+                endInput.focus();
+                return;
+            }
+            scheduleOverrides[input.value] = [[start, end]];
+            input.value = '';
+            status.textContent = '';
+            renderSpecialDates();
         }
 
         function addBlackoutDate() {
@@ -5571,6 +6067,8 @@
                 weekly,
                 blackouts: [...new Set(scheduleBlackoutDates.filter(validAppointmentDate))]
                     .filter(date => date >= currentChicagoDate()).sort(),
+                overrides: Object.fromEntries(Object.entries(scheduleOverrides)
+                    .filter(([date]) => validAppointmentDate(date) && date >= currentChicagoDate())),
                 slotMinutes: 60
             });
         }
